@@ -26,7 +26,7 @@
     <a class="active" href="#codes"><span class="nav-mark"><img src="assets/brand-93.png" alt="" /></span> Code des Lois Paris 93 RP</a>
   </nav>
   <section class="global-search-band">
-    <label class="global-search"><input id="searchInput" type="search" placeholder="Rechercher un texte, un code, un article…" autocomplete="off" aria-label="Rechercher un code ou un article" /><button id="searchSubmit" aria-label="Rechercher">⌕</button></label>
+    <label class="global-search"><input id="searchInput" type="search" placeholder="Nom de l’infraction, référence ou mot-clé…" autocomplete="off" aria-label="Saisir une infraction, une référence ou un mot-clé" /><button id="searchSubmit" aria-label="Rechercher l’infraction"><span>⌕</span> Rechercher</button></label>
     <button class="advanced-search" id="advancedSearch">Recherche avancée <span>▾</span></button>
     <div class="advanced-panel" id="advancedPanel" hidden><label>Classe <select id="classFilter"><option value="all">Toutes les classes</option><option value="Contravention">Contravention</option><option value="Amende Forfaitaire Délictuelle">Amende forfaitaire délictuelle</option><option value="Délit">Délit</option><option value="Crime">Crime</option></select></label><button class="favorites-toggle" id="favoritesToggle" aria-pressed="false"><span>☆</span> Favoris <b id="favoriteCount">0</b></button></div>
   </section>
@@ -44,6 +44,7 @@
         <h1>Codes</h1>
         <p class="page-lead">Consultez l’ensemble des codes en vigueur.</p>
         <div class="codes-panel"><h2>Codes en vigueur</h2><button class="code-row" data-open-code="penal"><span class="scale-icon">⚖</span><span class="row-copy"><b>Code pénal</b><small>Infractions, peines et actes de procédure obligatoires.</small></span><span class="row-chevron">›</span></button><button class="code-row" data-open-code="procedure"><span class="scale-icon">⚖</span><span class="row-copy"><b>Code de procédure pénale</b><small>Règles encadrant les contrôles, interpellations, peines et incarcérations.</small></span><span class="row-chevron">›</span></button></div>
+        <div id="lawSearchResults" class="law-search-results" hidden></div>
         <div class="home-meta"><span class="live-dot"></span> Paris 93 RP <span class="meta-separator">·</span> Textes du serveur</div>
       </section>
       <section id="codeView" class="code-view" hidden>

@@ -44,24 +44,27 @@ function renderHome() {
   $('#codeView').hidden = true;
   document.title = 'Code des Lois — Paris 93 RP';
   const query = normalize(searchInput.value.trim());
+  const selectedClass = classFilter.value;
   const rows = [...document.querySelectorAll('.code-row')];
   let matches = 0;
+  const searchResults = [];
   rows.forEach(row => {
     const code = window.LAW_CODES[row.dataset.openCode];
-    const articles = code.categories.flatMap(category => category.articles);
-    const found = query ? articles.filter(article => articleMatches(article, query)) : [];
+    const found = query ? code.categories.flatMap(category => category.articles
+      .filter(article => articleMatches(article, query) && (selectedClass === 'all' || article.class === selectedClass))
+      .map(article => ({ codeId: row.dataset.openCode, codeTitle: code.title, categoryTitle: category.title, article }))) : [];
     const visible = !query || normalize(`${code.title} ${code.description}`).includes(query) || found.length;
     row.hidden = !visible;
     if (query && found.length) {
-      row.querySelector('small').textContent = `${found.length} article${found.length > 1 ? 's' : ''} correspondant${found.length > 1 ? 's' : ''} · ${code.description}`;
+      row.querySelector('small').textContent = `${found.length} résultat${found.length > 1 ? 's' : ''} · ${code.description}`;
     } else row.querySelector('small').textContent = code.description;
     matches += found.length;
+    searchResults.push(...found);
   });
-  let feedback = $('#homeSearchFeedback');
-  if (query) {
-    if (!feedback) { feedback = document.createElement('p'); feedback.id = 'homeSearchFeedback'; feedback.className = 'home-search-feedback'; $('.codes-panel').after(feedback); }
-    feedback.textContent = matches ? `${matches} article${matches > 1 ? 's trouvés' : ' trouvé'} dans les codes. Ouvrez un code pour consulter les résultats.` : 'Aucun article ne correspond à cette recherche.';
-  } else feedback?.remove();
+  const resultsPanel = $('#lawSearchResults');
+  if (!query) { resultsPanel.hidden = true; resultsPanel.innerHTML = ''; return; }
+  resultsPanel.hidden = false;
+  resultsPanel.innerHTML = `<div class="search-results-head"><div><span>RECHERCHE DANS LES CODES</span><h2>${matches} résultat${matches === 1 ? '' : 's'} ${matches ? 'trouvé' + (matches > 1 ? 's' : '') : ''}</h2></div><small>${escapeHtml(searchInput.value.trim())}</small></div>${matches ? `<div class="search-results-list">${searchResults.slice(0, 60).map(({ codeId, codeTitle, categoryTitle, article }) => `<button class="search-result" data-result-code="${codeId}" data-result-article="${escapeHtml(article.article)}"><span class="article-code">${escapeHtml(article.article)}</span><span class="search-result-copy"><b>${escapeHtml(article.title)}</b><small>${escapeHtml(codeTitle)} · ${escapeHtml(categoryTitle)}</small><em>${escapeHtml(article.description)}</em></span><span class="result-open">›</span></button>`).join('')}</div>${matches > 60 ? `<p class="search-limit">60 premiers résultats affichés sur ${matches}.</p>` : ''}` : '<p class="no-search-results">Aucune infraction ne correspond. Essaie un autre mot-clé ou une référence comme « VIE-001 ».</p>'}`;
 }
 
 function renderCode() {
@@ -118,16 +121,18 @@ function openCode(code, article = '') {
 }
 
 function runSearch() {
-  if (!searchInput.value.trim()) { render(); return; }
+  if (!searchInput.value.trim()) { searchInput.focus(); return; }
   if (activeCode === 'home') {
-    const query = normalize(searchInput.value.trim());
-    const order = ['penal', 'procedure'];
-    for (const id of order) {
-      const first = window.LAW_CODES[id].categories.flatMap(category => category.articles).find(article => articleMatches(article, query));
-      if (first) { openCode(id, first.article); return; }
-    }
     renderHome();
+    $('#lawSearchResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
+  }
+  const query = normalize(searchInput.value.trim());
+  const code = window.LAW_CODES[activeCode];
+  const first = code.categories.flatMap(category => category.articles).find(article => articleMatches(article, query) && (classFilter.value === 'all' || article.class === classFilter.value));
+  if (first) {
+    history.replaceState(null, '', `#${activeCode}/${encodeURIComponent(first.article)}`);
+    pendingHashTarget = first.article;
   }
   renderCode();
 }
@@ -138,6 +143,10 @@ document.querySelectorAll('.portal-link').forEach(button => button.addEventListe
   } else openCode(button.dataset.code);
 }));
 document.querySelectorAll('[data-open-code]').forEach(button => button.addEventListener('click', () => openCode(button.dataset.openCode)));
+$('#homeView').addEventListener('click', event => {
+  const result = event.target.closest('[data-result-code][data-result-article]');
+  if (result) openCode(result.dataset.resultCode, result.dataset.resultArticle);
+});
 categoryList.addEventListener('click', event => {
   const button = event.target.closest('[data-category]');
   if (button) { activeCategory = button.dataset.category; renderCode(); }
@@ -156,7 +165,7 @@ articlesRoot.addEventListener('click', async event => {
 searchInput.addEventListener('input', () => activeCode === 'home' ? renderHome() : renderCode());
 searchInput.addEventListener('keydown', event => { if (event.key === 'Enter') runSearch(); });
 $('#searchSubmit').addEventListener('click', runSearch);
-classFilter.addEventListener('change', () => { if (activeCode !== 'home') renderCode(); });
+classFilter.addEventListener('change', () => activeCode === 'home' ? renderHome() : renderCode());
 $('#favoritesToggle').addEventListener('click', () => { favoritesOnly = !favoritesOnly; if (activeCode === 'home') openCode('penal'); else renderCode(); });
 $('#favoritesToggleAlt').addEventListener('click', () => { favoritesOnly = !favoritesOnly; renderCode(); });
 $('#advancedSearch').addEventListener('click', () => { const panel = $('#advancedPanel'); panel.hidden = !panel.hidden; $('#advancedSearch').classList.toggle('open', !panel.hidden); });

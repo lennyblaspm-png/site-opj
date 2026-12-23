@@ -1,6 +1,8 @@
 # Code des Lois — Paris 93 RP
 
-Site statique pour consulter le Code pénal et le Code de procédure pénale.
+Site statique pour consulter le Code pénal et le Code de procédure pénale de Paris 93 RP.
+
+La barre de recherche accepte le nom d’une infraction, une référence d’article ou un mot-clé. Elle parcourt les données générées depuis les deux fichiers Lua et affiche les résultats dans les deux codes. Le bot Discord PVA reste indépendant et inchangé.
 
 ## Ouvrir le site
 

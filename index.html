@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#073b82" />
+  <meta name="description" content="Consultez le Code pénal et le Code de procédure pénale de Paris 93 RP." />
+  <link rel="icon" type="image/png" href="assets/brand-93.png" />
+  <title>Code des Lois — Paris 93 RP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead" id="top">
+    <a class="republic-brand" href="#codes" aria-label="Accueil des codes de loi">
+      <img src="assets/republique-francaise.png" alt="République française — Liberté, Égalité, Fraternité" />
+    </a>
+    <div class="wordmark"><div class="site-title"><span class="site-mark"><img src="assets/brand-93.png" alt="" /></span><div><a href="#codes">Code des Lois</a><span>PARIS 93 RP · TEXTES OFFICIELS</span></div></div></div>
+    <div class="masthead-links"><div class="banner-logo"><img src="assets/brand-banner.png" alt="Paris 93 RP — discord.gg/93rp" /></div></div>
+    <button class="mobile-nav-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+  </header>
+  <nav class="primary-nav" aria-label="Navigation principale">
+    <a class="home-nav" href="#codes" aria-label="Accueil">⌂</a>
+    <a class="active" href="#codes"><span class="nav-mark"><img src="assets/brand-93.png" alt="" /></span> Code des Lois Paris 93 RP</a>
+  </nav>
+  <section class="global-search-band">
+    <label class="global-search"><input id="searchInput" type="search" placeholder="Rechercher un texte, un code, un article…" autocomplete="off" aria-label="Rechercher un code ou un article" /><button id="searchSubmit" aria-label="Rechercher">⌕</button></label>
+    <button class="advanced-search" id="advancedSearch">Recherche avancée <span>▾</span></button>
+    <div class="advanced-panel" id="advancedPanel" hidden><label>Classe <select id="classFilter"><option value="all">Toutes les classes</option><option value="Contravention">Contravention</option><option value="Amende Forfaitaire Délictuelle">Amende forfaitaire délictuelle</option><option value="Délit">Délit</option><option value="Crime">Crime</option></select></label><button class="favorites-toggle" id="favoritesToggle" aria-pressed="false"><span>☆</span> Favoris <b id="favoriteCount">0</b></button></div>
+  </section>
+  <div class="site-layout">
+    <aside class="portal-sidebar" id="sidebar">
+      <h2>Codes</h2>
+      <button class="portal-link selected" data-code="home">Tous les codes <span>⌄</span></button>
+      <button class="portal-link code-tab" data-code="penal">Code pénal <span>›</span></button>
+      <button class="portal-link code-tab" data-code="procedure">Code de procédure pénale <span>›</span></button>
+      <div class="sidebar-note"><span class="live-dot"></span> Textes officiels du serveur</div>
+    </aside>
+    <main class="portal-main">
+      <section id="homeView" class="home-view">
+        <div class="breadcrumb"><a href="#codes">⌂ Accueil</a><span>›</span><a href="#codes">Code des Lois Paris 93 RP</a><span>›</span><b>Codes</b></div>
+        <h1>Codes</h1>
+        <p class="page-lead">Consultez l’ensemble des codes en vigueur.</p>
+        <div class="codes-panel"><h2>Codes en vigueur</h2><button class="code-row" data-open-code="penal"><span class="scale-icon">⚖</span><span class="row-copy"><b>Code pénal</b><small>Infractions, peines et actes de procédure obligatoires.</small></span><span class="row-chevron">›</span></button><button class="code-row" data-open-code="procedure"><span class="scale-icon">⚖</span><span class="row-copy"><b>Code de procédure pénale</b><small>Règles encadrant les contrôles, interpellations, peines et incarcérations.</small></span><span class="row-chevron">›</span></button></div>
+        <div class="home-meta"><span class="live-dot"></span> Paris 93 RP <span class="meta-separator">·</span> Textes du serveur</div>
+      </section>
+      <section id="codeView" class="code-view" hidden>
+        <div class="breadcrumb"><a href="#codes">⌂ Accueil</a><span>›</span><a href="#codes">Code des Lois Paris 93 RP</a><span>›</span><a href="#codes">Codes</a><span>›</span><b id="crumbTitle">Code pénal</b></div>
+        <div class="code-heading"><div class="scale-icon large">⚖</div><div><span class="code-eyebrow">CODE EN VIGUEUR · PARIS 93 RP</span><h1 id="pageTitle">Code pénal</h1><p id="pageDescription"></p></div><button class="favorites-toggle heading-favorites" id="favoritesToggleAlt" aria-label="Afficher les favoris">☆ <b id="favoriteCountAlt">0</b></button></div>
+        <div class="code-toolbar"><span id="resultCount"></span><button class="clear-filters" id="clearSearch" hidden>Effacer la recherche ×</button></div>
+        <div class="content-grid"><nav class="category-nav"><div class="nav-title">SOMMAIRE</div><div id="categoryList"></div></nav><section class="articles" id="articles"></section></div>
+      </section>
+      <footer><span>PARIS 93 RP</span><span class="footer-dot">•</span><span>PORTAIL DES TEXTES DE LOI</span><a href="#top">Retour en haut ↑</a></footer>
+    </main>
+  </div>
+  <script src="laws.js"></script><script src="app.js"></script>
+</body>
+</html>
